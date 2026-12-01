@@ -1,0 +1,12 @@
+import { Camera, Check, Truck } from "lucide-react";
+import { MarketplaceLayout, PageHeading, ProductCard, categories, money, products } from "./MarketplaceShared";
+
+export default function TrackingPage() {
+  const events = [{ label: "Order confirmed", when: "Today · 9:20 AM", done: true }, { label: "Picked up by courier", when: "Today · 11:45 AM", done: true }, { label: "On the way to you", when: "In transit", done: false }, { label: "Delivered", when: "Pending", done: false }];
+  return (
+    <MarketplaceLayout>
+      <PageHeading eyebrow="Delivery updates" title="Order & rental tracking" description="Track delivery and return progress for your active orders." />
+      <div className="grid gap-6 lg:grid-cols-[1fr_320px]"><section className="rounded-2xl border border-[#E8ECF2] bg-white p-5 sm:p-7"><div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-xl bg-[#E8F5EC] text-[#21824A]"><Truck size={22} /></span><div><p className="text-xs font-semibold text-[#748094]">COURIER SANDBOX · RB-20481</p><h2 className="mt-0.5 font-bold text-[#10234F]">Canon EOS 250D Camera</h2></div></div><div className="mt-8 space-y-0">{events.map((event, index) => <div key={event.label} className="relative flex gap-4 pb-7 last:pb-0"><span className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full ${event.done ? "bg-[#E8F5EC] text-[#21824A]" : "bg-[#F0F2F6] text-[#98A2B3]"}`}>{event.done ? <Check size={15} /> : <span className="h-2 w-2 rounded-full bg-current" />}</span>{index < events.length - 1 && <span className={`absolute left-[15px] top-8 h-full w-[2px] ${event.done ? "bg-[#BFE4C9]" : "bg-[#E8ECF2]"}`} />}<div><p className={`text-sm font-bold ${event.done ? "text-[#27344B]" : "text-[#748094]"}`}>{event.label}</p><p className="mt-1 text-xs text-[#8793A4]">{event.when}</p></div></div>)}</div></section><aside className="h-fit rounded-2xl border border-[#E8ECF2] bg-white p-5"><h2 className="font-bold text-[#10234F]">Delivery details</h2><p className="mt-4 text-xs font-semibold text-[#8793A4]">DELIVERY TO</p><p className="mt-1 text-sm font-semibold text-[#3D4A5E]">Gulberg III, Lahore</p><p className="mt-4 text-xs font-semibold text-[#8793A4]">COURIER</p><p className="mt-1 text-sm text-[#3D4A5E]">Sandbox Courier · RBX-881204</p><p className="mt-4 rounded-xl bg-[#FFF7E8] p-3 text-xs leading-5 text-[#845C16]">Tracking data shown here is illustrative and is not connected to a courier API.</p></aside></div>
+    </MarketplaceLayout>
+  );
+}

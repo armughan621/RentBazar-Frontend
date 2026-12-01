@@ -1,0 +1,16 @@
+import { useState } from "react";
+import { CalendarDays } from "lucide-react";
+import { MarketplaceLayout, PageHeading, ProductCard, categories, money, products } from "./MarketplaceShared";
+
+export default function AdminPage() {
+  const [tab, setTab] = useState("People");
+  const [rows, setRows] = useState([{ name: "Mariam Siddiqui", type: "ID verification", status: "Pending" }, { name: "Bilal Ahmed", type: "Item badge review", status: "Pending" }, { name: "Hassan Raza", type: "Account appeal", status: "Reviewing" }]);
+  const updateStatus = (index, status) => setRows((current) => current.map((row, i) => i === index ? { ...row, status } : row));
+  return (
+    <MarketplaceLayout>
+      <PageHeading eyebrow="Operations" title="Admin dashboard" description="Review the sample verification queue, item badges and meeting schedule." />
+      <div className="mb-5 flex flex-wrap gap-2">{["People", "Items", "Meetings"].map((item) => <button key={item} onClick={() => setTab(item)} className={`rounded-xl px-4 py-2.5 text-sm font-bold ${tab === item ? "bg-[#10234F] text-white" : "border border-[#E4E9F0] bg-white text-[#566276]"}`}>{item}</button>)}</div>
+      <section className="overflow-hidden rounded-2xl border border-[#E8ECF2] bg-white"><div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8ECF2] p-5"><h2 className="font-bold text-[#10234F]">{tab === "People" ? "Review queue" : tab === "Items" ? "Item badge approvals" : "Verification meeting slots"}</h2><span className="rounded-full bg-[#FFF5E8] px-3 py-1 text-xs font-bold text-[#A86A12]">Preview workspace</span></div>{tab === "Meetings" ? <div className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-3">{["Today · 2:30 PM", "Tomorrow · 10:00 AM", "Tomorrow · 3:15 PM"].map((slot) => <div key={slot} className="rounded-xl border border-[#E8ECF2] p-4"><CalendarDays size={18} className="text-[#21824A]" /><p className="mt-3 text-sm font-bold text-[#27344B]">{slot}</p><p className="mt-1 text-xs text-[#8793A4]">Available verification slot</p><button className="mt-3 text-xs font-bold text-[#168543]">Manage slot</button></div>)}</div> : <div className="divide-y divide-[#F0F2F6]">{rows.map((row, index) => <div key={row.name} className="flex flex-wrap items-center justify-between gap-4 p-5"><div><p className="font-bold text-[#27344B]">{row.name}</p><p className="mt-1 text-xs text-[#8793A4]">{tab === "People" ? row.type : `${row.type} · RB-${20480 + index}`}</p></div><div className="flex items-center gap-3"><span className={`rounded-full px-3 py-1 text-xs font-bold ${row.status === "Approved" ? "bg-[#E8F5EC] text-[#23824A]" : row.status === "Suspended" ? "bg-[#FDECEC] text-[#B42318]" : "bg-[#FFF5E8] text-[#A86A12]"}`}>{row.status}</span><button onClick={() => updateStatus(index, "Approved")} className="rounded-lg border border-[#DCE3EB] px-3 py-2 text-xs font-bold text-[#23824A] hover:bg-[#F0F8F2]">Approve</button><button onClick={() => updateStatus(index, "Suspended")} className="rounded-lg border border-[#DCE3EB] px-3 py-2 text-xs font-bold text-[#B42318] hover:bg-[#FEF3F2]">Suspend</button></div></div>)}</div>}<p className="border-t border-[#F0F2F6] px-5 py-3 text-xs text-[#8793A4]">Actions update this screen only. Connect an authenticated admin service before using in production.</p></section>
+    </MarketplaceLayout>
+  );
+}
